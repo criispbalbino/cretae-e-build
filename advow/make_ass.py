@@ -26,6 +26,8 @@ for c in chunks_txt:
     i += n
 assert i == len(words)
 END = 53.4
+OV_START, OV_END = 10.35, 15.4  # convite na tela: sem legenda
+chunks = [c for c in chunks if not (OV_START <= c[0][0] < OV_END)]
 def ts(s):
     cs = int(round(s*100)); return f"{cs//360000}:{cs//6000%60:02d}:{cs//100%60:02d}.{cs%100:02d}"
 W, H, Y = 1080, 1920, 1530
@@ -48,6 +50,7 @@ for k, ch in enumerate(chunks):
     nxt = chunks[k+1][0][0] - 0.12 if k+1 < len(chunks) else END
     last_end = ch[-1][0] + 0.7
     en = nxt if nxt - last_end < 0.6 else last_end + 0.3
+    if st < OV_START: en = min(en, OV_START + 0.1)
     for layer in (0, 1):
         parts = []
         for t, w, hl in ch:
