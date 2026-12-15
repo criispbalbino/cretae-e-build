@@ -1,5 +1,5 @@
 # Gera legendas ASS (Poppins branca + destaques Playfair) para o vídeo ADVOW.
-import re, sys
+import re, sys, json
 T = """0.2 Que|0.4 tal|0.7 começar|1.3 *2027|2.3 ampliando|2.8 seus|3.1 *conhecimentos|3.9 e|4.1 descobrindo|4.7 novas|5.0 *possibilidades|5.8 no|6.0 universo|6.5 da|6.7 *estética?
 7.8 É|8.0 com|8.2 grande|8.6 *satisfação|9.3 que|9.5 apresento|10.3 o|10.5 *ADVOW|11.1 *Beauty|11.6 *Science|12.1 *Floripa,|12.9 primeira|13.4 jornada|13.9 da|14.1 *beleza|14.5 *integrativa.
 15.5 Uma|15.7 experiência|16.4 cuidadosamente|17.2 idealizada|18.1 para|18.4 profissionais|19.3 que|19.5 buscam|19.9 *excelência,|20.9 *atualização|21.7 *científica|22.4 e|22.6 novas|23.0 perspectivas|23.8 na|24.0 *estética.
@@ -10,9 +10,12 @@ words = []
 for tok in re.split(r"[|\n]", T):
     t, w = tok.strip().split(" ", 1)
     hl = w.startswith("*"); words.append([float(t), w.lstrip("*"), hl])
+# tempos reais medidos no áudio do vídeo cru (Whisper + pausas)
+if len(sys.argv) > 2:
+    for wd, tt in zip(words, json.load(open(sys.argv[2]))): wd[0] = tt
 # quebras de frase (índice da primeira palavra de cada bloco)
 chunks_txt = ["Que tal começar 2027", "ampliando seus conhecimentos", "e descobrindo novas possibilidades",
- "no universo da estética?", "É com grande satisfação", "que apresento o", "ADVOW Beauty Science",
+ "no universo da estética?", "É com grande satisfação", "que apresento", "o ADVOW Beauty Science",
  "Floripa, primeira", "jornada da beleza integrativa.", "Uma experiência", "cuidadosamente idealizada",
  "para profissionais", "que buscam excelência,", "atualização científica", "e novas perspectivas",
  "na estética.", "Reuniremos seis especialistas", "em uma manhã", "de conhecimento,", "conexões e inspiração,",
@@ -25,8 +28,8 @@ for c in chunks_txt:
     assert " ".join(w[1] for w in words[i:i+n]) == c, (c, [w[1] for w in words[i:i+n]])
     i += n
 assert i == len(words)
-END = 53.4
-OV_START, OV_END = 10.35, 15.4  # convite na tela: sem legenda
+END = 53.6
+OV_START, OV_END = 10.55, 15.35  # convite na tela: sem legenda
 chunks = [c for c in chunks if not (OV_START <= c[0][0] < OV_END)]
 def ts(s):
     cs = int(round(s*100)); return f"{cs//360000}:{cs//6000%60:02d}:{cs//100%60:02d}.{cs%100:02d}"
