@@ -1,4 +1,4 @@
-# Gera legendas ASS (Poppins branca + destaques Playfair) para o vídeo ADVOW.
+# Gera legendas ASS (Poppins branca + destaques Playfair, tudo branco) para o vídeo ADVOW.
 import re, sys, json
 T = """0.2 Que|0.4 tal|0.7 começar|1.3 *2027|2.3 ampliando|2.8 seus|3.1 *conhecimentos|3.9 e|4.1 descobrindo|4.7 novas|5.0 *possibilidades|5.8 no|6.0 universo|6.5 da|6.7 *estética?
 7.8 É|8.0 com|8.2 grande|8.6 *satisfação|9.3 que|9.5 apresento|10.3 o|10.5 *ADVOW|11.1 *Beauty|11.6 *Science|12.1 *Floripa,|12.9 primeira|13.4 jornada|13.9 da|14.1 *beleza|14.5 *integrativa.
@@ -34,7 +34,7 @@ chunks = [c for c in chunks if not (OV_START <= c[0][0] < OV_END)]
 def ts(s):
     cs = int(round(s*100)); return f"{cs//360000}:{cs//6000%60:02d}:{cs//100%60:02d}.{cs%100:02d}"
 W, H, Y = 1080, 1920, 1530
-GOLD = "&H7AC8E6&"   # dourado ADVOW (#E6C87A)
+GOLD = "&HFFFFFF&"   # destaques em branco (antes dourado #E6C87A)
 out = [f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
