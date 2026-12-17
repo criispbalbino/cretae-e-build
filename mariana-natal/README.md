@@ -1,6 +1,6 @@
 # Carrossel Natal: Mariana Sander
 
-"Coloco ou não coloco na ceia de Natal, sendo nutricionista". 8 slides, 1080x1350.
+"Como ou não como na ceia de Natal, sendo nutricionista". 8 slides, 1080x1350.
 
 ## Como mexer
 - **Textos e itens:** edite o bloco `EDITE AQUI` no `index.html`.
