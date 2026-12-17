@@ -4,46 +4,49 @@
 <meta charset="utf-8">
 <title>Carrossel Natal - Mariana Sander</title>
 <style>
-  @font-face { font-family: Poppins; font-weight: 300; src: url(fonts/poppins-latin-300-normal.woff2); }
-  @font-face { font-family: Poppins; font-weight: 400; src: url(fonts/poppins-latin-400-normal.woff2); }
-  @font-face { font-family: Poppins; font-weight: 500; src: url(fonts/poppins-latin-500-normal.woff2); }
-  @font-face { font-family: Poppins; font-weight: 300; src: url(fonts/poppins-latin-ext-300-normal.woff2); unicode-range: U+0100-024F; }
-  @font-face { font-family: Poppins; font-weight: 400; src: url(fonts/poppins-latin-ext-400-normal.woff2); unicode-range: U+0100-024F; }
-  @font-face { font-family: Poppins; font-weight: 500; src: url(fonts/poppins-latin-ext-500-normal.woff2); unicode-range: U+0100-024F; }
+  @font-face { font-family: Montserrat; font-weight: 600; src: url(fonts/montserrat-latin-600-normal.woff2); }
+  @font-face { font-family: Montserrat; font-weight: 700; src: url(fonts/montserrat-latin-700-normal.woff2); }
+  @font-face { font-family: Montserrat; font-weight: 800; src: url(fonts/montserrat-latin-800-normal.woff2); }
+  @font-face { font-family: Montserrat; font-weight: 800; font-style: italic; src: url(fonts/montserrat-latin-800-italic.woff2); }
 
   :root {
     --escurecer: 0.55;      /* escurece a foto de fundo dos slides internos (0 a 1) */
     --escurecer-capa: 0.15; /* escurece a foto da capa */
   }
   * { margin: 0; box-sizing: border-box; }
-  body { background: #222; font-family: Poppins, sans-serif; color: #fff; }
+  body { background: #222; font-family: Montserrat, sans-serif; color: #fff; }
   .slide {
     width: 1080px; height: 1350px; position: relative; overflow: hidden;
     margin: 0 auto 40px; background: #111 center / cover no-repeat;
+    text-shadow: 0 2px 14px rgba(0,0,0,.45);
   }
   .slide::before { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--escurecer); }
   .slide > * { position: absolute; }
+  em { font-style: italic; }                 /* palavra em itálico, como nos posts dela */
+  u  { text-decoration-thickness: 4px; text-underline-offset: 10px; }
+  .centro { left: 90px; width: 900px; text-align: center; }
 
   /* slides internos */
-  .veredito { top: 96px; left: 100px; font-size: 128px; font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
-  .item     { top: 248px; left: 106px; font-size: 64px; font-weight: 400; line-height: 1.1; }
+  .veredito { top: 100px; font-size: 118px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+  .item     { top: 245px; font-size: 58px; font-weight: 600; line-height: 1.1; }
   .foto     { top: 370px; left: 50%; transform: translateX(-50%); width: 680px; height: 640px; object-fit: contain;
               filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
-  .legenda  { top: 1050px; left: 106px; width: 880px; font-size: 52px; font-weight: 300; line-height: 1.08; text-wrap: pretty; }
+  .legenda  { top: 1050px; font-size: 48px; font-weight: 700; line-height: 1.12; text-wrap: balance; }
 
   /* capa */
   .capa::before { opacity: var(--escurecer-capa); }
-  .capa .t1 { top: 805px; left: 196px; font-size: 128px; font-weight: 400; line-height: .92; letter-spacing: -0.02em; }
-  .capa .t2 { top: 1058px; left: 206px; font-size: 76px; font-weight: 400; }
-  .capa .t3 { top: 1176px; left: 304px; font-size: 64px; font-weight: 400; }
+  .capa .t1 { top: 805px; left: 196px; font-size: 116px; font-weight: 800; line-height: .95; letter-spacing: -0.02em; }
+  .capa .t2 { top: 1058px; left: 200px; font-size: 68px; font-weight: 700; }
+  .capa .t3 { top: 1176px; left: 304px; font-size: 58px; font-weight: 700; }
   .capa .seta { top: 1158px; left: 214px; width: 80px; height: 96px; }
   .estrela { fill: #fff; }
 
   /* final */
   .final::before { opacity: .62; }
-  .final .titulo { top: 150px; left: 100px; font-size: 112px; font-weight: 400; letter-spacing: -0.02em; }
-  .final .texto { top: 330px; left: 106px; width: 870px; font-size: 52px; font-weight: 300; line-height: 1.1; }
+  .final .titulo { top: 150px; font-size: 96px; font-weight: 800; letter-spacing: -0.02em; }
+  .final .texto { top: 320px; font-size: 48px; font-weight: 600; line-height: 1.15; text-wrap: balance; }
   .final .texto p { margin-bottom: 46px; }
+  .final .texto p:last-child { font-weight: 800; }
 </style>
 </head>
 <body>
@@ -55,18 +58,18 @@ const FUNDO = "assets/fundo.jpg";   // mesa de ceia escura
 const CAPA  = "assets/capa.jpg";    // foto da Mariana (troque o arquivo)
 
 const capa = {
-  linha1: "Como ou<br>não como",
+  linha1: "Como ou<br><em>não</em> como",
   linha2: "na ceia de Natal",
-  linha3: "sendo nutricionista",
+  linha3: "<u>sendo nutricionista</u>",
 };
 
 const itens = [
   { veredito: "Como.",       item: "Salpicão",            foto: "assets/salpicao.png", legenda: "Proteína, legume e cor no mesmo prato. Só não precisa virar montanha." },
-  { veredito: "Não como.",   item: "Bolinha da árvore",   foto: "assets/bolinha.png",  legenda: "Brilha muito, mas não tem fibra nenhuma. E ainda quebra o dente." },
+  { veredito: "<em>Não</em> como.", item: "Bolinha da árvore",   foto: "assets/bolinha.png",  legenda: "Brilha muito, mas não tem fibra nenhuma. E ainda quebra o dente." },
   { veredito: "Como.",       item: "Arroz com uva-passa", foto: "assets/arroz.png",    legenda: "Como sim, e pode vir brigar comigo nos comentários." },
-  { veredito: "Não como.",   item: "Vela de canela",      foto: "assets/vela.png",     legenda: "Cheiro de canela não conta como tempero." },
+  { veredito: "<em>Não</em> como.", item: "Vela de canela",      foto: "assets/vela.png",     legenda: "Cheiro de canela não conta como tempero." },
   { veredito: "Como.",       item: "Rabanada",            foto: "assets/rabanada.png", legenda: "Uma na sobremesa é festa. E não precisa compensar no dia 26." },
-  { veredito: "Não como.",   item: "Laço do presente",    foto: "assets/laco.png",     legenda: "Fita de cetim não aparece em nenhuma tabela nutricional. Eu conferi." },
+  { veredito: "<em>Não</em> como.", item: "Laço do presente",    foto: "assets/laco.png",     legenda: "Fita de cetim não aparece em nenhuma tabela nutricional. Eu conferi." },
 ];
 
 const final = {
@@ -96,16 +99,16 @@ let html = `
 
 for (const s of itens) html += `
 <section class="slide" style="background-image:url(${FUNDO})">
-  <div class="veredito">${s.veredito}</div>
-  <div class="item">${s.item}</div>
+  <div class="veredito centro">${s.veredito}</div>
+  <div class="item centro">${s.item}</div>
   <img class="foto" src="${s.foto}">
-  <div class="legenda">${s.legenda}</div>
+  <div class="legenda centro">${s.legenda}</div>
 </section>`;
 
 html += `
 <section class="slide final" style="background-image:url(${CAPA}),url(${FUNDO})">
-  <div class="titulo">${final.titulo}</div>
-  <div class="texto">${final.paragrafos.map(p => `<p>${p}</p>`).join("")}</div>
+  <div class="titulo centro">${final.titulo}</div>
+  <div class="texto centro">${final.paragrafos.map(p => `<p>${p}</p>`).join("")}</div>
 </section>`;
 
 document.getElementById("slides").innerHTML = html;
