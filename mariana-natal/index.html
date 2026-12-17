@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Carrossel Natal - Mariana Sander</title>
+<style>
+  @font-face { font-family: Poppins; font-weight: 300; src: url(fonts/poppins-latin-300-normal.woff2); }
+  @font-face { font-family: Poppins; font-weight: 400; src: url(fonts/poppins-latin-400-normal.woff2); }
+  @font-face { font-family: Poppins; font-weight: 500; src: url(fonts/poppins-latin-500-normal.woff2); }
+  @font-face { font-family: Poppins; font-weight: 300; src: url(fonts/poppins-latin-ext-300-normal.woff2); unicode-range: U+0100-024F; }
+  @font-face { font-family: Poppins; font-weight: 400; src: url(fonts/poppins-latin-ext-400-normal.woff2); unicode-range: U+0100-024F; }
+  @font-face { font-family: Poppins; font-weight: 500; src: url(fonts/poppins-latin-ext-500-normal.woff2); unicode-range: U+0100-024F; }
+
+  :root {
+    --escurecer: 0.55;      /* escurece a foto de fundo dos slides internos (0 a 1) */
+    --escurecer-capa: 0.15; /* escurece a foto da capa */
+  }
+  * { margin: 0; box-sizing: border-box; }
+  body { background: #222; font-family: Poppins, sans-serif; color: #fff; }
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    margin: 0 auto 40px; background: #111 center / cover no-repeat;
+  }
+  .slide::before { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--escurecer); }
+  .slide > * { position: absolute; }
+
+  /* slides internos */
+  .veredito { top: 96px; left: 100px; font-size: 128px; font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
+  .item     { top: 248px; left: 106px; font-size: 64px; font-weight: 400; line-height: 1.1; }
+  .foto     { top: 370px; left: 50%; transform: translateX(-50%); width: 680px; height: 640px; object-fit: contain;
+              filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
+  .legenda  { top: 1050px; left: 106px; width: 880px; font-size: 52px; font-weight: 300; line-height: 1.08; text-wrap: pretty; }
+
+  /* capa */
+  .capa::before { opacity: var(--escurecer-capa); }
+  .capa .t1 { top: 805px; left: 196px; font-size: 128px; font-weight: 400; line-height: .92; letter-spacing: -0.02em; }
+  .capa .t2 { top: 1058px; left: 206px; font-size: 76px; font-weight: 400; }
+  .capa .t3 { top: 1176px; left: 304px; font-size: 64px; font-weight: 400; }
+  .capa .seta { top: 1158px; left: 214px; width: 80px; height: 96px; }
+  .estrela { fill: #fff; }
+
+  /* final */
+  .final::before { opacity: .62; }
+  .final .titulo { top: 150px; left: 100px; font-size: 112px; font-weight: 400; letter-spacing: -0.02em; }
+  .final .texto { top: 330px; left: 106px; width: 870px; font-size: 52px; font-weight: 300; line-height: 1.1; }
+  .final .texto p { margin-bottom: 46px; }
+</style>
+</head>
+<body>
+<div id="slides"></div>
+
+<script>
+/* ============ EDITE AQUI ============ */
+const FUNDO = "assets/fundo.jpg";   // mesa de ceia escura
+const CAPA  = "assets/capa.jpg";    // foto da Mariana (troque o arquivo)
+
+const capa = {
+  linha1: "Coloco ou<br>não coloco",
+  linha2: "na ceia de Natal",
+  linha3: "sendo nutricionista",
+};
+
+const itens = [
+  { veredito: "Coloco.",     item: "Salpicão",            foto: "assets/salpicao.png", legenda: "Proteína, legume e cor no mesmo prato. Só não precisa virar montanha." },
+  { veredito: "Não coloco.", item: "Bolinha da árvore",   foto: "assets/bolinha.png",  legenda: "Brilha muito, mas não tem fibra nenhuma. E ainda quebra o dente." },
+  { veredito: "Coloco.",     item: "Arroz com uva-passa", foto: "assets/arroz.png",    legenda: "Coloco sim, e pode vir brigar comigo nos comentários." },
+  { veredito: "Não coloco.", item: "Vela de canela",      foto: "assets/vela.png",     legenda: "Cheiro de canela não conta como tempero." },
+  { veredito: "Coloco.",     item: "Rabanada",            foto: "assets/rabanada.png", legenda: "Uma na sobremesa é festa. E não precisa compensar no dia 26." },
+  { veredito: "Não coloco.", item: "Laço do presente",    foto: "assets/laco.png",     legenda: "Fita de cetim não aparece em nenhuma tabela nutricional. Eu conferi." },
+];
+
+const final = {
+  titulo: "Recomendação",
+  paragrafos: [
+    "Coma o que você gosta, devagar e perto de quem você ama. A ceia é uma noite, não o ano inteiro.",
+    "Nada de jejum antes nem dieta maluca depois: no dia 26, é só voltar pra rotina.",
+    "Quer começar 2027 com um plano feito pra você? Me chama no direct!",
+  ],
+};
+/* ==================================== */
+
+const estrela = (x, y, s) => `<svg style="top:${y}px;left:${x}px;width:${s}px;height:${s}px" viewBox="0 0 100 100"><path class="estrela" d="M50 0C54 38 62 46 100 50C62 54 54 62 50 100C46 62 38 54 0 50C38 46 46 38 50 0Z"/></svg>`;
+
+let html = `
+<section class="slide capa" style="background-image:url(${CAPA}),url(${FUNDO})">
+  ${estrela(100, 880, 80)}${estrela(184, 852, 24)}
+  <div class="t1">${capa.linha1}</div>
+  <div class="t2">${capa.linha2}</div>
+  <svg class="seta" viewBox="0 0 100 120" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 6 C 8 40, 30 56, 46 44 C 60 32, 46 18, 34 30 C 20 46, 34 84, 86 94"/>
+    <path d="M72 82 L 86 94 L 70 104"/>
+  </svg>
+  <div class="t3">${capa.linha3}</div>
+  ${estrela(950, 1150, 80)}${estrela(1030, 1126, 24)}
+</section>`;
+
+for (const s of itens) html += `
+<section class="slide" style="background-image:url(${FUNDO})">
+  <div class="veredito">${s.veredito}</div>
+  <div class="item">${s.item}</div>
+  <img class="foto" src="${s.foto}">
+  <div class="legenda">${s.legenda}</div>
+</section>`;
+
+html += `
+<section class="slide final" style="background-image:url(${CAPA}),url(${FUNDO})">
+  <div class="titulo">${final.titulo}</div>
+  <div class="texto">${final.paragrafos.map(p => `<p>${p}</p>`).join("")}</div>
+</section>`;
+
+document.getElementById("slides").innerHTML = html;
+</script>
+</body>
+</html>
