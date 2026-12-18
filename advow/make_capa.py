@@ -7,7 +7,7 @@ im=Image.open(src).convert("RGB").resize((W,H))
 navy=(8,22,58)
 grad=Image.new("L",(1,H))
 for y in range(H):
-    t=(y-H*0.45)/(H*0.42); a=max(0,min(1,t))**1.4
+    t=(y-H*0.40)/(H*0.36); a=max(0,min(1,t))**1.4
     grad.putpixel((0,y),int(255*min(1,a*1.02)))
 grad=grad.resize((W,H))
 im=Image.composite(Image.new("RGB",(W,H),navy),im,grad)
