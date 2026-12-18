@@ -16,4 +16,4 @@
 - **Tempos e zoom:** no topo de `reels/montar.sh` (`DUR_GANCHO`, `DUR_CENA`, `ZOOM`).
 - **Gerar o vídeo:** `cd reels && node render.js && bash montar.sh` (sai em `reels/video/reels-natal.mp4`).
 - Fonte: Montserrat, a mesma do carrossel (pasta `fonts/`).
-- O vídeo sai sem áudio: coloque a música no próprio Instagram.
+- Áudio: `reels/assets/audio.m4a` (o mesmo da referência). Troque o arquivo para usar outra trilha.
