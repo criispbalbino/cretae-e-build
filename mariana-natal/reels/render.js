@@ -7,6 +7,7 @@ const fs = require('fs');
 (async () => {
   const out = path.join(__dirname, 'camadas');
   fs.mkdirSync(out, { recursive: true });
+  for (const f of fs.readdirSync(out)) if (/^(fundo|texto)-\d+\.png$/.test(f)) fs.unlinkSync(path.join(out, f));
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await page.goto('file://' + path.join(__dirname, 'cenas.html'));
