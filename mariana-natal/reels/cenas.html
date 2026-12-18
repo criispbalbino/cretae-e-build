@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <title>Reels Natal - Mariana Sander</title>
 <style>
-  @font-face { font-family: Instrument; src: url(fonts/instrument-serif-latin-400-normal.woff2); }
-  @font-face { font-family: Instrument; font-style: italic; src: url(fonts/instrument-serif-latin-400-italic.woff2); }
+  /* mesma fonte do carrossel da Mariana */
+  @font-face { font-family: Montserrat; font-weight: 700; src: url(../fonts/montserrat-latin-700-normal.woff2); }
+  @font-face { font-family: Montserrat; font-weight: 800; src: url(../fonts/montserrat-latin-800-normal.woff2); }
+  @font-face { font-family: Montserrat; font-weight: 800; font-style: italic; src: url(../fonts/montserrat-latin-800-italic.woff2); }
   :root { --escurecer: 0.38; }   /* escurece as fotos (0 a 1) */
   * { margin: 0; box-sizing: border-box; }
   body { background: transparent; }
@@ -17,9 +19,10 @@
   .escuro { position: absolute; inset: 0; background: #000; opacity: var(--escurecer); }
   /* texto */
   .texto { position: absolute; left: 90px; width: 900px; text-align: center; color: #fff;
-           font-family: Instrument, serif; font-size: 108px; line-height: .98; letter-spacing: -0.01em;
+           font-family: Montserrat, sans-serif; font-weight: 800; font-size: 84px; line-height: 1.05; letter-spacing: -0.02em;
            text-shadow: 0 2px 6px rgba(0,0,0,.55), 0 6px 30px rgba(0,0,0,.45); text-wrap: balance; }
-  .gancho .texto { font-size: 96px; }
+  .gancho .texto { font-size: 74px; line-height: 1.1; }
+  em { font-style: italic; }
   .gancho .faixa { position: absolute; left: 0; right: 0; height: 1000px;
                    background: radial-gradient(ellipse 75% 45% at 50% 50%, rgba(0,0,0,.45), transparent 75%); }
 </style>
@@ -29,16 +32,16 @@
 <script>
 /* ============ EDITE AQUI ============ */
 // gancho: texto por cima do take da Mariana (o vídeo entra no montar.sh)
-const gancho = { texto: "coisas que eu não vou comer na ceia de Natal pra não engordar, sendo nutricionista", topo: 1010 };
+const gancho = { texto: "Coisas que eu <em>não</em> vou comer na ceia de Natal pra não engordar, sendo nutricionista", topo: 1010 };
 
 // cortes com foto (cima/baixo = cor que completa o fundo acima e abaixo da foto)
 const cenas = [
-  { texto: "a bolinha da árvore",        foto: "../assets/bolinha-full.jpg", cima: "#dddddd", baixo: "#e7e6e6" },
-  { texto: "a vela de canela",           foto: "../assets/vela-full.jpg", cima: "#c9c9c9", baixo: "#c5c4c3" },
-  { texto: "o laço do presente",         foto: "../assets/laco-full.jpg", cima: "#c4c5c8", baixo: "#c5c6ca" },
-  { texto: "o salpicão? esse eu como",   foto: "../assets/salpicao-full.jpg", cima: "#dadadb", baixo: "#d9dadb" },
-  { texto: "arroz com <nobr>uva-passa</nobr> também", foto: "../assets/arroz-full.jpg", cima: "#d9dbdf", baixo: "#d7d9dc" },
-  { texto: "e a rabanada, sem culpa",    foto: "../assets/rabanada-full.jpg", cima: "#dfdfdf", baixo: "#e0e0e0" },
+  { texto: "A bolinha da árvore",  foto: "../assets/bolinha-full.jpg", cima: "#dddddd", baixo: "#e7e6e6" },
+  { texto: "O pisca-pisca",        foto: "../assets/pisca-full.jpg",   cima: "#a6a5a9", baixo: "#b2b1b3" },
+  { texto: "A vela de canela",     foto: "../assets/vela-full.jpg",    cima: "#c9c9c9", baixo: "#c5c4c3" },
+  { texto: "O papel de presente",  foto: "../assets/papel-full.jpg",   cima: "#c4c7ca", baixo: "#c5c8cb" },
+  { texto: "A estrela da árvore",  foto: "../assets/estrela-full.jpg", cima: "#dde1e6", baixo: "#e4e9ed" },
+  { texto: "O laço do presente",   foto: "../assets/laco-full.jpg",    cima: "#c4c5c8", baixo: "#c5c6ca" },
 ];
 const TOPO_TEXTO = 880;   // altura do texto nos cortes com foto
 /* ==================================== */
