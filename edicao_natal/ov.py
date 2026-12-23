@@ -107,7 +107,7 @@ def two(d,x,y,a,b,fa,fb,ca,cb,anchor=None):
 hook,d=block(640,232);spaced(d,s(44),s(66),"CAMPO VERDE",DM(27),CR+(255,),5);two(d,s(42),s(178),"Feliz ","Natal.",FR(116),FI(116),CR,LAT)
 pl,d=block(800,212);d.text((s(40),s(160)),"24h",font=FR(160),fill=LAT,anchor="ls")
 x=s(40)+FR(160).getlength("24h")+s(36);d.text((x,s(100)),"Plantão veterinário",font=FR(46),fill=CR,anchor="ls");d.text((x,s(150)),"Inclusive nos feriados",font=DM(34),fill=CR,anchor="ls")
-EVENTS=[(hook,60,300,.12,3.1),(pl,60,290,m(23.62),27.72)]
+EVENTS=[] # cartoes sobre a cena removidos a pedido
 # cartela final
 card=Image.new("RGBA",(W,H),V+(255,));d=ImageDraw.Draw(card)
 for r,y in enumerate(range(0,1920,44)):

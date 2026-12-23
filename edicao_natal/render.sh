@@ -1,6 +1,6 @@
 # uso: render.sh FONTE ESCALA(1=1080p,2=4K) SAIDA
 set -e; SRC=$1;S=$2;OUT=$3; D=$(python3 ov.py $S info 0 0|cut -d' ' -f1); W=$((1080*S));H=$((1920*S)); CRF=${CRF:-17}
-python3 music.py $D >/dev/null
+ffmpeg -v error -y -i mus_in.wav -af "atrim=0:$D,afade=t=in:d=0.15,afade=t=out:st=$(python3 -c "print($D-1.8)"):d=1.8" music.wav
 G="eq=contrast=1.04:saturation=1.03,colorbalance=rm=.012:bm=-.02"; [ $S = 1 ] && G="$G,unsharp=5:5:.45"
 [ -n "$SKIPV" ] || {
 P=(0 10 20 30 $D); pids=()
@@ -11,7 +11,7 @@ printf "file part%d.mp4\n" 0 1 2 3 > l.txt; ffmpeg -v error -y -f concat -i l.tx
 }
 V="[0:a]asplit[p][q];[p]atrim=0:27.8,asetpts=PTS-STARTPTS,afade=t=out:st=27.77:d=0.03[a0];[q]atrim=28.68:37.8,asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st=8.6:d=0.5[a1];[a0][a1]concat=n=2:v=0:a=1,aresample=48000,highpass=f=80,afftdn=nr=10:nf=-45,acompressor=threshold=-28dB:ratio=2.5:attack=8:release=150,volume=11dB,aformat=channel_layouts=stereo,apad,atrim=0:$D"
 ffmpeg -v error -y -i "$SRC" -filter_complex "$V[o]" -map "[o]" voz.wav
-ffmpeg -v error -y -i voz.wav -i music.wav -filter_complex "[0]asplit[v][k];[1]volume=-10dB[m];[m][k]sidechaincompress=threshold=0.03:ratio=3:attack=60:release=600[d];[v][d]amix=2:normalize=0[o]" -map "[o]" mix.wav
+ffmpeg -v error -y -i voz.wav -i music.wav -filter_complex "[0]anull[v];[1]volume='if(lt(t,33.9),0.145,min(0.5,0.145+(t-33.9)*0.2))':eval=frame[d];[v][d]amix=2:normalize=0[o]" -map "[o]" mix.wav
 norm(){ J=$(ffmpeg -hide_banner -i $1 -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1|tail -12)
  g(){ echo "$J"|grep "\"$1\""|grep -oE '\-?[0-9.]+'|tail -1; }
  ffmpeg -v error -y -i vid.mp4 -i $1 -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh),aresample=48000" -c:a aac -b:a 256k -t $D -movflags +faststart "$2"; }
