@@ -1,0 +1,18 @@
+# uso: render.sh FONTE ESCALA(1=1080p,2=4K) SAIDA
+set -e; SRC=$1;S=$2;OUT=$3; D=$(python3 ov.py $S info 0 0|cut -d' ' -f1); W=$((1080*S));H=$((1920*S)); CRF=${CRF:-17}
+python3 music.py $D >/dev/null
+G="eq=contrast=1.04:saturation=1.03,colorbalance=rm=.012:bm=-.02"; [ $S = 1 ] && G="$G,unsharp=5:5:.45"
+[ -n "$SKIPV" ] || {
+P=(0 10 20 30 $D); pids=()
+for k in 0 1 2 3; do a=${P[$k]};b=${P[$((k+1))]}
+ python3 ov.py $S pipe $a $b | ffmpeg -v error -y -i "$SRC" -f rawvideo -pix_fmt rgba -s ${W}x$H -r 30 -i - -filter_complex "[0:v]split[p][q];[p]trim=0:27.8,setpts=PTS-STARTPTS[v0];[q]trim=28.68:37.8,setpts=PTS-STARTPTS[v1];[v0][v1]concat=n=2,fps=30,tpad=stop_mode=clone:stop_duration=6,trim=$a:$b,setpts=PTS-STARTPTS,scale=$W:$H:flags=lanczos,setsar=1,$G[a];[a][1:v]overlay=shortest=1,format=yuv420p[v]" -map "[v]" -an -c:v libx264 -preset ${PRE:-fast} -crf $CRF -threads 2 -r 30 -color_primaries bt709 -color_trc bt709 -colorspace bt709 part$k.mp4 & pids+=($!)
+done; for p in ${pids[@]}; do wait $p; done
+printf "file part%d.mp4\n" 0 1 2 3 > l.txt; ffmpeg -v error -y -f concat -i l.txt -c copy vid.mp4
+}
+V="[0:a]asplit[p][q];[p]atrim=0:27.8,asetpts=PTS-STARTPTS,afade=t=out:st=27.77:d=0.03[a0];[q]atrim=28.68:37.8,asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st=8.6:d=0.5[a1];[a0][a1]concat=n=2:v=0:a=1,aresample=48000,highpass=f=80,afftdn=nr=10:nf=-45,acompressor=threshold=-28dB:ratio=2.5:attack=8:release=150,volume=11dB,aformat=channel_layouts=stereo,apad,atrim=0:$D"
+ffmpeg -v error -y -i "$SRC" -filter_complex "$V[o]" -map "[o]" voz.wav
+ffmpeg -v error -y -i voz.wav -i music.wav -filter_complex "[0]asplit[v][k];[1]volume=-10dB[m];[m][k]sidechaincompress=threshold=0.03:ratio=3:attack=60:release=600[d];[v][d]amix=2:normalize=0[o]" -map "[o]" mix.wav
+norm(){ J=$(ffmpeg -hide_banner -i $1 -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1|tail -12)
+ g(){ echo "$J"|grep "\"$1\""|grep -oE '\-?[0-9.]+'|tail -1; }
+ ffmpeg -v error -y -i vid.mp4 -i $1 -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh),aresample=48000" -c:a aac -b:a 256k -t $D -movflags +faststart "$2"; }
+norm mix.wav "$OUT.mp4"; norm voz.wav "${OUT}_sem-musica.mp4"
