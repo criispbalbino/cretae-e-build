@@ -20,7 +20,8 @@ PH=[("Hoje é dia de desacelerar,","desacelerar,"),("reunir quem a gente ama","a
 ("E sentir a confiança de vocês","confiança"),("em cada carinho, consulta e recuperação.","carinho,"),
 ("Que o seu Natal seja leve,","Natal"),("cheio de amor","amor"),("e momentos que aquecem o coração.","coração."),
 ("Pode celebrar em paz,","paz,"),("a nossa equipe segue de plantão 24 horas por dia,","24 horas"),("inclusive nos feriados de final de ano.","feriados"),
-("Um feliz Natal cheio de saúde e amor","Natal"),("de toda a equipe da Clínica Veterinária Campo Verde.","Campo Verde.")]
+("Um feliz Natal cheio de saúde e amor","Natal"),("de toda a equipe da Clínica Veterinária Campo Verde.","Campo Verde."),
+("Ho, ho, ho!","Ho, ho, ho!")]
 WD=json.load(open("w.json"));i=0;CAP=[]
 f0,f1=FR(60),FI(60)
 for txt,key in PH:
@@ -123,7 +124,7 @@ CAPB=1440
 def frame(t):
     b=Image.new("RGBA",(W,H),(0,0,0,0))
     if t<CARD+.45:
-        snow(b,t);lights(b,t)
+        lights(b,t)
         for im,x,y,a,z in EVENTS:
             if a<=t<z:
                 p=ease((t-a)/.45);q=min(1,(z-t)/.28);put(b,fade(im,min(p,q)),x*S,(y+(1-p)*34)*S)
