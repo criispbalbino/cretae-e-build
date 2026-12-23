@@ -1,7 +1,7 @@
 # uso: render.sh FONTE ESCALA(1=1080p,2=4K) SAIDA
 set -e; SRC=$1;S=$2;OUT=$3; read D C < <(python3 ov.py $S info 0 0); W=$((1080*S));H=$((1920*S)); CRF=${CRF:-17}
 ffmpeg -v error -y -i mus_in.wav -af "atrim=0:$D,afade=t=in:d=0.15,afade=t=out:st=$(python3 -c "print($D-1.8)"):d=1.8" music.wav
-G="eq=contrast=1.04:saturation=1.03,colorbalance=rm=.012:bm=-.02"; [ $S = 1 ] && G="$G,unsharp=5:5:.45"
+G="curves=master='0/0 0.2/0.265 0.45/0.55 0.75/0.82 1/1',eq=saturation=1.07,colorbalance=rm=.008:bm=-.012"; [ $S = 1 ] && G="$G,unsharp=5:5:.45"
 [ -n "$SKIPV" ] || {
 P=(0 10 20 30 $D); pids=()
 for k in ${PARTS:-0 1 2 3}; do a=${P[$k]};b=${P[$((k+1))]}
