@@ -2,7 +2,7 @@ import sys,json,math,subprocess,random
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 S=float(sys.argv[1]); OUT=sys.argv[2]; T0=float(sys.argv[3]);T1=float(sys.argv[4])   # S=1 1080p, S=2 4K
 FPS=30;W,H=int(1080*S),int(1920*S)
-CUT=(27.80,28.68); SRC_END=37.80; VID=SRC_END-(CUT[1]-CUT[0]); CARD=VID-.35; TOTAL=CARD+6.6 # vinheta entra em CARD
+CUT=(27.80,28.68); SRC_END=37.80; VID=SRC_END-(CUT[1]-CUT[0]); SP=1.1; CARD=(VID-.35)/SP; TOTAL=CARD+6.6 # vinheta entra em CARD
 V=(0x1F,0x4A,0x32);CR=(0xF5,0xF0,0xE3);LAT=(0xD9,0xB3,0x62);LATM=(0xA8,0x87,0x3F)
 m=lambda t:t if t<CUT[0] else max(CUT[0],t-(CUT[1]-CUT[0]))
 def font(p,px,w,opsz=None):
@@ -128,9 +128,9 @@ def frame(t):
         for im,x,y,a,z in EVENTS:
             if a<=t<z:
                 p=ease((t-a)/.45);q=min(1,(z-t)/.28);put(b,fade(im,min(p,q)),x*S,(y+(1-p)*34)*S)
-        r=cap_at(t)
+        r=cap_at(t*SP)
         if r:
-            im,c,_=r;p=ease((t-c["st"])/.16);put(b,fade(im,p),(W-im.width)/2,CAPB*S-im.height+(1-p)*12*S)
+            im,c,_=r;p=ease((t*SP-c["st"])/.16);put(b,fade(im,p),(W-im.width)/2,CAPB*S-im.height+(1-p)*12*S)
     return b
 if __name__=="__main__":
     if OUT=="info":print(TOTAL,CARD);sys.exit()
