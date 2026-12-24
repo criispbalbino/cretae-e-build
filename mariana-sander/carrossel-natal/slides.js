@@ -1,14 +1,15 @@
-// pos = enquadramento da foto (object-position). cor = cor do papel. foto = sugestão pra escolher a imagem
+// titulo; card = etiqueta costurada (<b> = negrito); mao = letra de mão; emo = [nome,x,y,tamanho,giro]; est = estrelas [x,y,tam,giro]
+// cy = altura do bloco de texto (topo). foto fica em fotos/NN.jpg
 module.exports = [
-  { tipo:'capa', titulo:'Nutri na ceia:', card:'guia de boa convivência.', sub:'Como chegar ao panetone sem dar nenhuma consulta.', pos:'50% 100%', cor:'lima', foto:'Personagem chegando na festa, cara de poucos amigos.' },
-  { titulo:'Se olharem pro seu prato antes de olharem pra você:', card:'Repita o arroz. Mantenha o contato visual.', topo:true, pos:'50% 0%', cor:'pistache', foto:'Encarando a câmera, bem séria.' },
-  { titulo:'Se perguntarem se peru é proteína magra:', card:'Diga que sim. A farofa do lado é assunto particular.', cor:'branco', foto:'Cara de deboche ou sobrancelha levantada.' },
-  { titulo:'Se pedirem uma dieta entre um brinde e outro:', card:'Avise que o consultório está fechado. A cozinha, graças a Deus, não.', cor:'lima', foto:'Braços cruzados ou virando o rosto.' },
-  { titulo:'Se quiserem saber quantos km de esteira pagam o panetone:', card:'Nenhum. Panetone não é boleto.', cor:'pistache', foto:'Olhar de julgamento, de lado.' },
-  { titulo:'Se o primo do crossfit puser creatina no espumante:', card:'Recuse com carinho. Depois, esconda o scoop dele.', cor:'branco', foto:'Cara de susto ou de nojo.' },
-  { titulo:'Se te chamarem pra treinar em jejum no dia 26:', card:'Aceite na hora. Às 6h da manhã, ninguém vai lembrar.', cor:'lima', foto:'Sorriso falso, bem exagerado.' },
-  { titulo:'Se disserem que abrir presente conta como cardio:', card:'Valide. É o único treino que vai sair hoje.', cor:'pistache', foto:'Rindo ou de braços abertos.' },
-  { titulo:'Se prometerem secar 10 kg até o Carnaval:', card:'Deseje feliz Natal.<br>E mude de cadeira.', cor:'branco', foto:'Saindo de fininho ou revirando os olhos.' },
-  { tipo:'lista', titulo:'Se nada disso funcionar:', itens:['Encha a boca de panetone.','Puxe o amigo secreto antes da hora.','Vá ver se o Papai Noel já chegou.'], foto:'Desespero total, boca aberta.' },
-  { tipo:'fim', titulo:'Feliz Natal, nutri!', texto:'Prato cheio, treino em dia e nenhuma consulta no grupo da família.', cta:'Manda pra quem precisa ler!', cor:'lima', foto:'Pose de diva, óculos escuros ou taça na mão.' },
+  { tipo:'capa', pos:'50% 0%', emo:[['laco',790,96,136,12],['gengi',884,560,150,12],['coracao',300,1206,92,-10],['bengala',36,900,150,-8]], est:[[230,110,50,-12],[930,470,58,14],[100,560,44,10],[250,1190,40,-8]] },
+  { titulo:'Se olharem pro seu prato antes de olharem pra você:', card:'<b>Repita o arroz.</b> Mantenha o contato visual.', mao:'(e não pisca)', cy:130, pos:'50% 0%', emo:[['arvore',850,540,190,8],['coracao',72,620,110,-14]], est:[[70,330,46,-10],[960,300,54,14]] },
+  { titulo:'Se perguntarem se peru é proteína magra:', card:'<b>Diga que sim.</b> A farofa do lado é assunto particular.', mao:'(segredo de profissão)', emo:[['biscoitos',860,760,170,8],['sinos',60,980,160,-10]], est:[[110,690,52,-12],[950,620,42,12]] },
+  { titulo:'Se pedirem uma dieta entre um brinde e outro:', card:'<b>Avise que o consultório está fechado.</b> A cozinha, graças a Deus, não.', mao:'(volta em janeiro)', emo:[['estrela',866,740,160,14],['bengala',56,960,170,-12]], est:[[110,680,48,-12],[960,620,44,12]] },
+  { titulo:'Se quiserem saber quantos km de esteira pagam o panetone:', card:'<b>Nenhum.</b> Panetone não é boleto.', mao:'(nem parcela)', emo:[['laco',858,900,170,12],['gengi',66,930,160,-12]], est:[[90,680,50,-12],[960,610,42,12]] },
+  { titulo:'Se o primo do crossfit puser creatina no espumante:', card:'<b>Recuse com carinho.</b> Depois, esconda o scoop dele.', mao:'(ele supera)', emo:[['pinha',868,900,160,10],['coracaobala',58,930,150,-12]], est:[[90,670,46,-12],[955,620,52,12]] },
+  { titulo:'Se te chamarem pra treinar em jejum no dia 26:', card:'<b>Aceite na hora.</b> Às 6h da manhã, ninguém vai lembrar.', mao:'(inclusive você)', emo:[['urso',860,890,170,8],['estrela',62,950,140,-14]], est:[[90,680,50,-12],[950,610,42,12]] },
+  { titulo:'Se disserem que abrir presente conta como cardio:', card:'<b>Valide.</b> É o único treino que vai sair hoje.', mao:'(alongou antes, né?)', emo:[['laco',56,930,180,-12],['arvore',876,870,160,8]], est:[[95,670,46,-12],[960,610,50,12]] },
+  { titulo:'Se prometerem secar 10 kg até o Carnaval:', card:'<b>Deseje feliz Natal.</b><br>E mude de cadeira.', mao:'(perto do peru, de preferência)', emo:[['guirlanda',862,760,170,8],['bengala',60,980,150,-12]], est:[[110,690,50,-12],[950,630,42,12]] },
+  { tipo:'lista', titulo:'Se nada disso funcionar:', itens:['Encha a boca de panetone.','Puxe o amigo secreto antes da hora.','Vá ver se o Papai Noel já chegou.'], mao:'(corre!)', emo:[['sinos',820,270,170,12],['biscoitos',90,960,170,-10]], est:[[110,260,56,-12],[985,1130,48,14],[330,1190,50,-10]] },
+  { tipo:'fim', titulo:'Feliz Natal, nutri!', card:'<b>Prato cheio, treino em dia</b> e nenhuma consulta no grupo da família.', mao:'manda pra quem precisa ler!', pos:'50% 40%', emo:[['coracaobala',860,930,160,12],['guirlanda',44,900,180,-10]], est:[[110,690,54,-12],[960,770,44,12]] },
 ];
