@@ -18,7 +18,7 @@ const css=`@font-face{font-family:A;src:url(${b64('assets/archivo.woff2','font/w
 .veu{position:absolute;inset:0;background:linear-gradient(180deg,#0000 38%,#000000a8 66%,#000000d9 100%)}
 .base{position:absolute;left:80px;right:80px;bottom:96px}
 h1{font-weight:800;font-size:82px;line-height:.98;letter-spacing:-.045em;text-wrap:balance;max-width:900px}
-.capa h1{font-size:116px;line-height:.92}
+.capa h1{font-size:172px;line-height:.92}
 .card{position:relative;width:760px;margin:34px 0 0 150px;transform:rotate(-2.2deg);color:#000;padding:36px 46px 44px 66px;font:italic 68px/1 S;letter-spacing:-.01em;text-wrap:balance}
 .capa .card{white-space:nowrap;width:600px;font-size:92px;padding:22px 40px 34px 64px;margin-left:330px;margin-top:26px}
 .card>svg.p{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 18px #0006)}
