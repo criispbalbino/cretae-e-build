@@ -1,6 +1,6 @@
 // node gerar.js -> png/01.png...  (SO=03 OUT=x.png gera só um). fotos/01-recorte.png = pessoa recortada, na frente do título da capa.
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
-const slides=require('./slides.js'),D=__dirname,SO=process.env.SO,OUT=process.env.OUT;
+const slides=require(process.env.SLIDES||'./slides.js'),D=__dirname,SO=process.env.SO,OUT=process.env.OUT;
 const mime=f=>/png$/i.test(f)?'image/png':/webp$/i.test(f)?'image/webp':/woff2$/.test(f)?'font/woff2':'image/jpeg';
 const b64=f=>`data:${mime(f)};base64,${fs.readFileSync(path.join(D,f)).toString('base64')}`;
 const face=(n,w,f)=>`@font-face{font-family:${n};font-weight:${w};src:url(${b64('assets/'+f)})}`;
@@ -11,7 +11,7 @@ const css=`${face('P',700,'poppins-latin-700-normal.woff2')}${face('P',500,'popp
 .veu{position:absolute;inset:0;background:linear-gradient(180deg,#0000009c 0,#0003 14%,#0003 36%,#00000085 60%,#000000a8 100%)}.topo .veu{background:linear-gradient(180deg,#000000b8 0,#000000a0 45%,#0000001a 66%,#0002 100%)}
 .leg{position:absolute;top:56px;left:80px;right:80px;display:flex;justify-content:space-between;font-weight:500;font-size:20px;letter-spacing:.2em}
 .bloco{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center}
-h1{font-weight:700;font-size:98px;line-height:1.02;letter-spacing:-.065em;max-width:860px;text-wrap:balance;text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:9px;text-decoration-skip-ink:none;text-shadow:0 3px 22px #0007}
+h1{font-weight:700;font-size:80px;line-height:1.02;letter-spacing:-.065em;max-width:860px;text-wrap:balance;text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:9px;text-decoration-skip-ink:none;text-shadow:0 3px 22px #0007}
 .eti{position:relative;background:${VERDE};transform:rotate(-3deg);width:640px;padding:30px 40px 32px;margin-top:40px;font-weight:500;font-size:46px;line-height:1.1;letter-spacing:-.05em;text-wrap:balance;box-shadow:0 14px 34px #0005}
 .eti svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.eti b{font-weight:700}.eti span{position:relative}
 .mao{font:700 52px/1 M;margin-top:28px;transform:rotate(-2deg);text-shadow:0 2px 12px #000a}
