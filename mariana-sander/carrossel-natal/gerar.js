@@ -35,6 +35,7 @@ b{font-weight:400;position:relative}
 .capa.B h1{font-size:158px;line-height:.86}.capa .veu{background:linear-gradient(180deg,#0000 34%,#0000008c 52%,#000000b8 72%,#000000d9 100%)}
 .capa.B .card{color:#000;text-shadow:none;transform:rotate(-2.6deg);width:932px;margin:26px 0 0 -6px;padding:14px 20px 30px;font-size:97px;line-height:1;text-align:center}.capa.B .card>svg.p{display:block}
 .sub{position:relative;width:640px;margin:26px 0 0 140px;background:#4B523F;padding:20px 30px 22px;font-weight:500;font-size:40px;line-height:1.12;letter-spacing:-.02em;text-wrap:balance;text-align:center}
+.topo .base{bottom:auto;top:96px}.topo .veu{background:linear-gradient(180deg,#000000d4 0%,#000000b0 36%,#0000 58%)}
 .guia{position:absolute;left:80px;top:80px;width:360px;font-weight:700;font-size:40px;line-height:1.1}.guia small{display:block;font-weight:500;font-size:29px;line-height:1.25;margin-top:12px;color:#E3E7D6}
 .sil{position:absolute;inset:0}`;
 (async()=>{
@@ -47,7 +48,7 @@ b{font-weight:400;position:relative}
    :`<svg class="sil" viewBox="0 0 1080 1350"><g fill="#84926E"><path d="M250 1350C250 820 430 710 690 710S1080 820 1080 1120V1350Z"/><ellipse cx="690" cy="345" rx="180" ry="230"/><rect x="605" y="500" width="170" height="260"/></g></svg>`;
   const card=t=>`<div class="wrap"><div class="card"><svg class="p" preserveAspectRatio="none"></svg><span>${t}</span></div></div>`;
   const corpo=s.tipo==='lista'?`<ul>${s.itens.map(x=>`<li>${x}</li>`).join('')}</ul>`:s.tipo==='fim'?`<p>${s.texto}</p>${card(s.cta)}`:card(s.card)+(s.sub?`<div class="sub">${s.sub}</div>`:'');
-  await pg.setContent(`<style>${css}</style><body class="${E} ${s.tipo||''}">${fundo}<div class="veu"></div>${f?'':`<div class="guia">Foto ${i+1}<small>${s.foto}</small></div>`}<div class="base"><h1>${s.titulo}</h1>${corpo}</div></body>`);
+  await pg.setContent(`<style>${css}</style><body class="${E} ${s.tipo||''} ${s.topo?'topo':''}">${fundo}<div class="veu"></div>${f?'':`<div class="guia">Foto ${i+1}<small>${s.foto}</small></div>`}<div class="base"><h1>${s.titulo}</h1>${corpo}</div></body>`);
   const d=await pg.evaluate(()=>{const c=document.querySelector('.card');return c&&[c.offsetWidth,c.offsetHeight]});
   if(d)await pg.evaluate(([w,h,p,c])=>{const s=document.querySelector('svg.p');s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=`<polygon points="${p}" fill="${c}"/>`},[...d,papel(...d,i+3),COR[s.cor]]);
   await pg.evaluate(()=>document.fonts.ready);

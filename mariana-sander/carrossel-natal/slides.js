@@ -1,7 +1,7 @@
 // pos = enquadramento da foto (object-position). cor = cor do papel. foto = sugestão pra escolher a imagem
 module.exports = [
   { tipo:'capa', titulo:'Nutri na ceia:', card:'guia de boa convivência.', sub:'Como chegar ao panetone sem dar nenhuma consulta.', pos:'50% 100%', cor:'lima', foto:'Personagem chegando na festa, cara de poucos amigos.' },
-  { titulo:'Se olharem pro seu prato antes de olharem pra você:', card:'Repita o arroz. Mantenha o contato visual.', cor:'pistache', foto:'Encarando a câmera, bem séria.' },
+  { titulo:'Se olharem pro seu prato antes de olharem pra você:', card:'Repita o arroz. Mantenha o contato visual.', topo:true, pos:'50% 0%', cor:'pistache', foto:'Encarando a câmera, bem séria.' },
   { titulo:'Se perguntarem se peru é proteína magra:', card:'Diga que sim. A farofa do lado é assunto particular.', cor:'branco', foto:'Cara de deboche ou sobrancelha levantada.' },
   { titulo:'Se pedirem uma dieta entre um brinde e outro:', card:'Avise que o consultório está fechado. A cozinha, graças a Deus, não.', cor:'lima', foto:'Braços cruzados ou virando o rosto.' },
   { titulo:'Se quiserem saber quantos km de esteira pagam o panetone:', card:'Nenhum. Panetone não é boleto.', cor:'pistache', foto:'Olhar de julgamento, de lado.' },
