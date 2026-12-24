@@ -1,0 +1,14 @@
+// pos = enquadramento da foto (object-position). cor = cor do papel. foto = sugestão pra escolher a imagem
+module.exports = [
+  { tipo:'capa', titulo:'Nutri esportiva na festa da virada:', card:'modo de usar.', cor:'lima', foto:'Personagem chegando na festa, cara de poucos amigos.' },
+  { titulo:'Se olharem pro seu prato antes de olharem pra você:', card:'Repita o arroz. Mantenha o contato visual.', cor:'pistache', foto:'Encarando a câmera, bem séria.' },
+  { titulo:'Se perguntarem se lentilha dá dinheiro:', card:'Diga que dá ferro, fibra e proteína. O dinheiro é com o contador.', cor:'branco', foto:'Cara de deboche ou sobrancelha levantada.' },
+  { titulo:'Se pedirem uma dieta entre um brinde e outro:', card:'Avise que o consultório está fechado. A cozinha, graças a Deus, não.', cor:'lima', foto:'Braços cruzados ou virando o rosto.' },
+  { titulo:'Se quiserem saber quantos km de esteira pagam o panetone:', card:'Nenhum. Panetone não é boleto.', cor:'pistache', foto:'Olhar de julgamento, de lado.' },
+  { titulo:'Se o primo do crossfit puser creatina no espumante:', card:'Recuse com carinho. Depois, esconda o scoop dele.', cor:'branco', foto:'Cara de susto ou de nojo.' },
+  { titulo:'Se te chamarem pra treinar em jejum no dia 1º:', card:'Aceite na hora. Às 6h da manhã, ninguém vai lembrar.', cor:'lima', foto:'Sorriso falso, bem exagerado.' },
+  { titulo:'Se disserem que pular sete ondas conta como cardio:', card:'Valide. É o único treino que vai sair hoje.', cor:'pistache', foto:'Rindo ou de braços abertos.' },
+  { titulo:'Se prometerem secar 10 kg até o Carnaval:', card:'Deseje feliz ano novo. E mude de cadeira.', cor:'branco', foto:'Saindo de fininho ou revirando os olhos.' },
+  { tipo:'lista', titulo:'Se nada disso funcionar:', itens:['Encha a boca de uva.','Puxe a contagem regressiva às 22h.','Vá ver os fogos, mesmo sem fogos.'], foto:'Desespero total, boca aberta.' },
+  { tipo:'fim', titulo:'Feliz ano novo, nutri!', texto:'Prato cheio, treino em dia e nenhuma consulta no grupo da família.', cta:'Manda pra quem precisa ler!', cor:'lima', foto:'Pose de diva, óculos escuros ou taça na mão.' },
+];
