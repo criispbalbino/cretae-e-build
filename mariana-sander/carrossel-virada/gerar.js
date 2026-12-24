@@ -1,5 +1,6 @@
 // node gerar.js  ->  usa fotos/01.jpg, 02.png... e exporta png/01.png... Sem foto, sai o marcador de lugar.
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
+const E=process.env.ESTILO||'A',SO=process.env.SO,OUT=process.env.OUT; // ESTILO=A papel, B itálico verde, C pincelada
 const slides=require('./slides.js'),D=__dirname;
 const b64=(f,m)=>`data:${m};base64,${fs.readFileSync(path.join(D,f)).toString('base64')}`;
 const COR={lima:'#B9FF36',pistache:'#B8D464',branco:'#FFFFFF'};
@@ -26,24 +27,29 @@ h1{font-weight:800;font-size:82px;line-height:.98;letter-spacing:-.045em;text-wr
 ul{list-style:none;padding:0;margin-top:38px;font-weight:500;font-size:54px;line-height:1.1;letter-spacing:-.025em}li{display:flex;gap:26px;align-items:center;margin-top:24px}
 .fim h1{font-size:112px;line-height:.92}.fim p{font-weight:500;font-size:48px;line-height:1.14;letter-spacing:-.025em;margin-top:28px;max-width:860px}
 .fim .card{white-space:nowrap;width:800px;margin-left:120px;font-size:66px;padding:28px 40px 38px 62px}
+b{font-weight:400;position:relative}
+.B .card,.C .card{transform:none;color:#B9FF36;width:auto;margin-left:0;padding-left:0;padding-right:0;text-shadow:0 2px 22px #000a}.C .card{color:#fff}
+.B .card>svg.p,.C .card>svg.p{display:none}.B.capa .card,.C.capa .card{font-size:128px;margin-top:8px;padding:0 0 10px}
+.C b{color:#000;text-shadow:none;padding:0 .16em 0 .1em;margin-left:.04em;isolation:isolate;display:inline-block}
+.C b::before{content:'';position:absolute;z-index:-1;inset:.2em -.12em .0em -.14em;background:#B9FF36;clip-path:polygon(3% 14%,22% 7%,55% 10%,88% 2%,99% 9%,96% 22%,100% 38%,97% 52%,99% 68%,94% 84%,70% 88%,41% 94%,12% 98%,1% 91%,4% 74%,0 58%,3% 41%,1% 27%)}
 .guia{position:absolute;left:80px;top:80px;width:360px;font-weight:700;font-size:40px;line-height:1.1}.guia small{display:block;font-weight:500;font-size:29px;line-height:1.25;margin-top:12px;color:#E3E7D6}
 .sil{position:absolute;inset:0}`;
 (async()=>{
  const br=await chromium.launch(),pg=await br.newPage({viewport:{width:1080,height:1350}});
- for(const f of fs.readdirSync(path.join(D,'png')))fs.unlinkSync(path.join(D,'png',f));
+ if(!SO)for(const f of fs.readdirSync(path.join(D,'png')))fs.unlinkSync(path.join(D,'png',f));
  for(let i=0;i<slides.length;i++){
-  const s=slides[i],n=String(i+1).padStart(2,'0');
+  const s=slides[i],n=String(i+1).padStart(2,'0');if(SO&&SO!==n)continue;
   const f=fs.readdirSync(path.join(D,'fotos')).find(x=>new RegExp(`^${n}\\.(jpe?g|png|webp)$`,'i').test(x));
   const fundo=f?`<img class="foto" style="object-position:${s.pos||'50% 30%'}" src="${b64('fotos/'+f,/png$/i.test(f)?'image/png':/webp$/i.test(f)?'image/webp':'image/jpeg')}">`
    :`<svg class="sil" viewBox="0 0 1080 1350"><g fill="#84926E"><path d="M250 1350C250 820 430 710 690 710S1080 820 1080 1120V1350Z"/><ellipse cx="690" cy="345" rx="180" ry="230"/><rect x="605" y="500" width="170" height="260"/></g></svg>`;
   const card=t=>`<div class="wrap"><div class="card"><svg class="p" preserveAspectRatio="none"></svg><span>${t}</span></div></div>`;
   const corpo=s.tipo==='lista'?`<ul>${s.itens.map(x=>`<li>${x}</li>`).join('')}</ul>`:s.tipo==='fim'?`<p>${s.texto}</p>${card(s.cta)}`:card(s.card);
-  await pg.setContent(`<style>${css}</style><body class="${s.tipo||''}">${fundo}<div class="veu"></div>${f?'':`<div class="guia">Foto ${i+1}<small>${s.foto}</small></div>`}<div class="base"><h1>${s.titulo}</h1>${corpo}</div></body>`);
+  await pg.setContent(`<style>${css}</style><body class="${E} ${s.tipo||''}">${fundo}<div class="veu"></div>${f?'':`<div class="guia">Foto ${i+1}<small>${s.foto}</small></div>`}<div class="base"><h1>${s.titulo}</h1>${corpo}</div></body>`);
   const d=await pg.evaluate(()=>{const c=document.querySelector('.card');return c&&[c.offsetWidth,c.offsetHeight]});
   if(d)await pg.evaluate(([w,h,p,c])=>{const s=document.querySelector('svg.p');s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=`<polygon points="${p}" fill="${c}"/>`},[...d,papel(...d,i+3),COR[s.cor]]);
   await pg.evaluate(()=>document.fonts.ready);
   const t=await pg.evaluate(()=>Math.round(document.querySelector('h1').getBoundingClientRect().top));
-  await pg.screenshot({path:path.join(D,'png',n+'.png')});console.log(n,f||'sem foto','| título começa em y =',t);
+  await pg.screenshot({path:OUT||path.join(D,'png',n+'.png')});console.log(n,f||'sem foto','| título começa em y =',t);
  }
  await br.close();
 })();
