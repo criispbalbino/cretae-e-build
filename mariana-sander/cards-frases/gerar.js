@@ -7,6 +7,11 @@ const cards={
  '13-creatina':['Melhor horário pra tomar creatina? Amor, você dormiu quatro horas e almoçou um café.','Vamos por partes.'],
  '14-tempo-de-tela':['Não tem tempo de se organizar? Abre aí o seu tempo de tela pra gente ver uma coisa.','Eu espero.'],
  '15-misterio':['Cortou o pão, o arroz e a fruta e agora tá sonhando com coxinha? Nossa, que mistério.','Será que é fome?'],
+ '16-castigo':['“Nutri, eu corto tudo que eu gosto, pode mandar!” Calma, eu passo dieta, não castigo.','Castigo ninguém sustenta por muito tempo.'],
+ '17-pausa':['Cortar tudo em um mês pra descontar tudo no mês seguinte não é dieta.','É só uma pausa entre dois exageros.'],
+ '18-pressa':['Seu resultado não tá demorando. Você é que queria em duas semanas o que leva meses.','Não tá lento, tá normal.'],
+ '19-odeia':['Se você odeia cada dia da sua dieta, eu já sei como ela termina.','E você também sabe.'],
+ '20-basico-funciona':['Verdade que eu falo no consultório e ninguém gosta de ouvir: o básico funciona.','Eu sei, também queria que fosse mais emocionante.'],
 };
 if(process.env.TESTE) cards['teste']=['A dieta perfeita que você segue por 10 dias perde pra dieta possível que você segue por 10 meses.','Constância é menos bonita, mas funciona.'];
 (async()=>{const br=await chromium.launch(),p=await br.newPage({viewport:{width:1080,height:1350}});
