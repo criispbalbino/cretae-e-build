@@ -1,6 +1,6 @@
 // node gerar.js  ->  usa fotos/01.jpg, 02.png... e exporta png/01.png... Sem foto, sai o marcador de lugar.
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
-const E=process.env.ESTILO||'A',SO=process.env.SO,OUT=process.env.OUT; // ESTILO=A papel, B itálico verde, C pincelada
+const E=process.env.ESTILO||'B',SO=process.env.SO,OUT=process.env.OUT; // ESTILO=A papel, B itálico verde, C pincelada
 const slides=require('./slides.js'),D=__dirname;
 const b64=(f,m)=>`data:${m};base64,${fs.readFileSync(path.join(D,f)).toString('base64')}`;
 const COR={lima:'#B9FF36',pistache:'#B8D464',branco:'#FFFFFF'};
@@ -29,8 +29,8 @@ ul{list-style:none;padding:0;margin-top:38px;font-weight:500;font-size:54px;line
 .fim .card{white-space:nowrap;width:800px;margin-left:120px;font-size:66px;padding:28px 40px 38px 62px}
 b{font-weight:400;position:relative}
 .B .card,.C .card{transform:none;color:#B9FF36;width:auto;margin-left:0;padding-left:0;padding-right:0;text-shadow:0 2px 22px #000a}.C .card{color:#fff}
-.B .card>svg.p,.C .card>svg.p{display:none}.B.capa .card,.C.capa .card{font-size:128px;margin-top:8px;padding:0 0 10px}
-.C b{color:#000;text-shadow:none;padding:0 .16em 0 .1em;margin-left:.04em;isolation:isolate;display:inline-block}
+.B .card,.C .card{font-size:78px;margin-top:20px}.B .card>svg.p,.C .card>svg.p{display:none}.B.capa .card,.C.capa .card{font-size:128px;margin-top:8px;padding:0 0 10px}
+.B.fim .card,.C.fim .card{font-size:84px;margin-top:22px;padding:0}.C b{color:#000;text-shadow:none;padding:0 .16em 0 .1em;margin-left:.04em;isolation:isolate;display:inline-block}
 .C b::before{content:'';position:absolute;z-index:-1;inset:.2em -.12em .0em -.14em;background:#B9FF36;clip-path:polygon(3% 14%,22% 7%,55% 10%,88% 2%,99% 9%,96% 22%,100% 38%,97% 52%,99% 68%,94% 84%,70% 88%,41% 94%,12% 98%,1% 91%,4% 74%,0 58%,3% 41%,1% 27%)}
 .guia{position:absolute;left:80px;top:80px;width:360px;font-weight:700;font-size:40px;line-height:1.1}.guia small{display:block;font-weight:500;font-size:29px;line-height:1.25;margin-top:12px;color:#E3E7D6}
 .sil{position:absolute;inset:0}`;
