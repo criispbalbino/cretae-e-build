@@ -2,8 +2,8 @@
 const {chromium}=require('playwright'),fs=require('fs');
 const b=f=>fs.readFileSync(__dirname+'/assets/'+f).toString('base64');
 const cards={
- '11-suco-detox':['Suco detox? Gente, vocês sabem que já nasceram com um fígado, né?','Ele faz isso de graça e nem precisa de couve.'],
- '12-ano-novo':['Ano novo, dieta nova? Que lindo! É a mesma do ano passado ou essa vai passar de janeiro?','Se for pra passar, te espero no consultório.'],
+ '11-suco-detox':['Suco detox? Gente, vocês sabem que já nasceram com um&nbsp;fígado,&nbsp;né?','Ele faz isso de graça e nem precisa&nbsp;de&nbsp;couve.'],
+ '12-ano-novo':['Ano novo, dieta nova? Que lindo! É&nbsp;a&nbsp;mesma do ano passado ou essa vai passar de janeiro?','Se for pra passar, te espero no consultório.'],
  '13-creatina':['Melhor horário pra tomar creatina? Amor, você dormiu quatro horas e almoçou um café.','Vamos por partes.'],
  '14-tempo-de-tela':['Não tem tempo de se organizar? Abre aí o seu tempo de tela pra gente ver uma coisa.','Eu espero.'],
  '15-misterio':['Cortou o pão, o arroz e a fruta e agora tá sonhando com coxinha? Nossa, que mistério.','Será que é fome?'],
