@@ -11,7 +11,7 @@ const css=`${face('P',700,'poppins-latin-700-normal.woff2')}${face('P',500,'popp
 .veu{position:absolute;inset:0;background:linear-gradient(180deg,#0000009c 0,#0003 14%,#0003 36%,#00000085 60%,#000000a8 100%)}.topo .veu{background:linear-gradient(180deg,#000000b8 0,#000000a0 45%,#0000001a 66%,#0002 100%)}
 .leg{position:absolute;top:56px;left:80px;right:80px;display:flex;justify-content:space-between;font-weight:500;font-size:20px;letter-spacing:.2em}
 .bloco{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center}
-h1{font-weight:700;font-size:80px;line-height:1.02;letter-spacing:-.065em;max-width:860px;text-wrap:balance;text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:9px;text-decoration-skip-ink:none;text-shadow:0 3px 22px #0007}
+h1{font-weight:700;font-size:98px;line-height:1.02;letter-spacing:-.065em;max-width:860px;text-wrap:balance;text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:9px;text-decoration-skip-ink:none;text-shadow:0 3px 22px #0007}
 .eti{position:relative;background:${VERDE};transform:rotate(-3deg);width:640px;padding:30px 40px 32px;margin-top:40px;font-weight:500;font-size:46px;line-height:1.1;letter-spacing:-.05em;text-wrap:balance;box-shadow:0 14px 34px #0005}
 .eti svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.eti b{font-weight:700}.eti span{position:relative}
 .mao{font:700 52px/1 M;margin-top:28px;transform:rotate(-2deg);text-shadow:0 2px 12px #000a}
@@ -21,7 +21,7 @@ h1{font-weight:700;font-size:80px;line-height:1.02;letter-spacing:-.065em;max-wi
 .capa .t1{position:absolute;top:128px;left:0;right:0;text-align:center}.capa .t1 span{position:relative;display:inline-block;background:#5C6B2Ecc;font-weight:700;font-size:74px;line-height:1;letter-spacing:-.06em;padding:12px 26px 16px}
 .t1 span:before,.t1 span:after{content:'';position:absolute;width:4px;background:#fff;top:-14px;bottom:-14px}.t1 span:before{left:-4px}.t1 span:after{right:-4px}
 .t1 u{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff}
-.capa .t2{position:absolute;top:250px;left:0;right:0;text-align:center;font-weight:700;font-size:158px;line-height:1;letter-spacing:-.075em;white-space:nowrap;text-shadow:0 4px 30px #0006}
+.capa .t2{position:absolute;top:226px;left:0;right:0;text-align:center;font-weight:700;font-size:198px;line-height:1;letter-spacing:-.075em;white-space:nowrap;text-shadow:0 4px 30px #0006}
 .falta{position:absolute;top:300px;left:0;right:0;text-align:center;font:700 64px/1.05 M;opacity:.75}`;
 const est=([x,y,t,g])=>`<svg class="est" style="left:${x}px;top:${y}px;transform:rotate(${g}deg)" width="${t}" height="${t}" viewBox="0 0 100 100"><polygon fill="#fff" points="50,3 62,37 98,38 69,60 80,95 50,74 20,95 31,60 2,38 38,37"/></svg>`;
 const emo=([n,x,y,t,g])=>`<img class="emo" style="left:${x}px;top:${y}px;width:${t}px;transform:rotate(${g}deg)" src="${b64('emojis/'+n+'.png')}">`;
@@ -36,9 +36,9 @@ const eti=(h,st='',p=[])=>`<div class="eti" style="${st}"><svg><rect x="0" y="0"
   const st=`style="object-position:${s.pos||'50% 30%'}${s.dy?`;transform:translateY(${s.dy}px)`:''}"`;
   const fundo=f?`<img class="foto" ${st} src="${b64('fotos/'+f)}">`:`<img class="foto borrada" src="${b64('fotos/'+F.find(x=>/^02\./.test(x)))}">`;
   let c;
-  if(s.tipo==='capa') c=`<div class="t1"><span>Nutri na<u style="left:-12px;top:-24px"></u><u style="right:-12px;bottom:-24px"></u></span></div><div class="t2">ceia de Natal</div>${rec?`<img class="foto" ${st} src="${b64('fotos/'+rec)}">`:''}<div class="veu" style="background:linear-gradient(180deg,#0000 55%,#0009 100%)"></div>${eti('<b>Guia de boa convivência:</b> como chegar ao panetone sem dar nenhuma consulta.','position:absolute;left:350px;top:1000px;margin:0;width:640px;text-align:center')}`;
+  if(s.tipo==='capa') c=`<div class="t1"><span>${s.pequena}<u style="left:-12px;top:-24px"></u><u style="right:-12px;bottom:-24px"></u></span></div><div class="t2">${s.titulo}</div>${rec?`<img class="foto" ${st} src="${b64('fotos/'+rec)}">`:''}<div class="veu" style="background:linear-gradient(180deg,#0000 55%,#0009 100%)"></div>${eti(s.card,'position:absolute;left:350px;top:1000px;margin:0;width:640px;text-align:center')}`;
   else if(s.tipo==='lista') c=`<div class="bloco" style="top:360px"><div class="sel">${[[-14,-14],['calc(50% - 13px)',-14],[0,-14,1],[-14,'calc(50% - 13px)'],[0,'calc(50% - 13px)',1],[-14,0,0,1],['calc(50% - 13px)',0,0,1],[0,0,1,1]].map(([x,y,r,b])=>`<i style="${r?'right:-14px':`left:${typeof x==='number'?x+'px':x}`};${b?'bottom:-14px':`top:${typeof y==='number'?y+'px':y}`}"></i>`).join('')}<h1>${s.titulo}</h1>${s.itens.map(x=>`<p>${x}</p>`).join('')}</div><div class="mao" style="font-size:80px">${s.mao}</div></div>`;
-  else c=`<div class="bloco" style="${s.cy?`top:${s.cy}px`:'bottom:90px'}"><h1${s.tipo==='fim'?' style="font-size:112px;white-space:nowrap"':''}>${s.titulo}</h1>${eti(s.card,'',s.cy?[]:s.emo)}<div class="mao">${s.mao}</div></div>`;
+  else c=`<div class="bloco" style="${s.cy?`top:${s.cy}px`:`bottom:${s.mao?90:120}px`}"><h1${s.tipo==='fim'?' style="font-size:112px;white-space:nowrap"':''}>${s.titulo}</h1>${eti(s.card,'',s.cy?[]:s.emo)}${s.mao?`<div class="mao">${s.mao}</div>`:''}</div>`;
   await pg.setContent(`<style>${css}</style><body class="${s.tipo||''} ${s.cy?'topo':''}">${fundo}<div class="veu"${s.tipo==='capa'?' style="background:linear-gradient(180deg,#0005,#0003 40%)"':''}></div>${f||s.tipo==='lista'?'':`<div class="falta">foto ${i+1} entra aqui<br>${s.foto||''}</div>`}<div class="leg"><span>@MARIANASANDER.NUTRI</span><span>NUTRI ESPORTIVA</span></div>${(s.est||[]).map(est).join('')}${c}${(s.tipo==='capa'||s.tipo==='lista'||s.cy?s.emo:[]).map(emo).join('')}</body>`);
   await pg.evaluate(()=>document.fonts.ready);
   await pg.screenshot({path:OUT||path.join(D,'png',n+'.png')});console.log(n,f||'sem foto');
