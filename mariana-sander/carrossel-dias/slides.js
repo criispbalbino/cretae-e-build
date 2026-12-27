@@ -26,7 +26,7 @@ module.exports=[
   card:["Amora na mão,", "salada no prato, muita água.", "Fibra também viaja."],
   pin:[['brilho',142,8],['morango',116,-8,-8,-4]],est:[[120,200,46,-10],[900,330,46,12]]},
  {fotos:[['lavanda.jpg',0,0,1080,1350,1500,-200,-500]],
-  pol:[['v-carinho.jpg',575,455,390,390,5,370,-8,-10],['v-cachorro.jpg',110,465,390,385,-4,390,-8,-88],['livro.jpg',600,82,380,385,6,480,-55,-235],['rio-beijo.jpg',90,104,410,385,-6,650,-70,-320]],veu:baixo,
+  pol:[['v-noivo.jpg',575,455,390,390,5,362,-2,-128],['cachorro.jpg',110,465,390,385,-4,470,-76,-188],['livro.jpg',600,82,380,385,6,480,-55,-235],['rio-beijo.jpg',90,104,410,385,-6,650,-70,-320]],veu:baixo,
   titulo:'O resto foi tempo<br>de qualidade:',
   card:["Rio, livro, brincar com os dogs", "<b>e meu amor.</b> Isso também é", "cuidar da saúde."],
   pin:[['beijo',128,8,26,-34],['maos',160,-8,150,-4]],est:[]},
