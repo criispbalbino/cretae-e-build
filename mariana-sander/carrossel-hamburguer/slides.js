@@ -4,7 +4,7 @@ module.exports=[
 {capa:1,foto:['capa.jpg',1080,0,0],t:['Hambúrguer','na dieta'],y:160,fs:172,caixa:['Pode sim!',['O passo a passo do meu,','<b>feito em casa.</b>']],cx:500,cy:985,em:[['lingua',925,102,108,12],['alface',160,332,106,-12]]},
 {foto:['carne.jpg',1080,0,0],t:['A carne','suculenta'],y:600,caixa:['Duas carnes',['<b>Músculo e coxão mole.</b>','Um pouquinho de gordura','deixa bem mais suculento.']],cx:80,cy:935,em:[['beijo',800,590,108,10]],baixo:1},
 {foto:['batata2.jpg',1080,0,0],t:['Batata','na airfryer'],y:118,caixa:['Sem fritura',['Batata inglesa com azeite,','<b>páprica defumada</b>','e sal temperado com orégano.']],cx:430,cy:962,em:[['brilho',760,128,100,10]]},
-{foto:['cebola.jpg',1080,0,0],t:['Cebola','caramelizada'],y:118,caixa:['Zero açúcar',['<b>Só shoyu.</b> É ele que deixa','a cebola escurinha assim.']],cx:80,cy:1000,em:[['chorando',765,120,108,10]]},
+{foto:['cebola.jpg',1080,0,0],t:['Cebola','caramelizada'],y:118,caixa:['Sem açúcar',['<b>Só shoyu.</b> É ele que deixa','a cebola escurinha assim.']],cx:80,cy:1000,em:[['chorando',765,120,108,10]]},
 {foto:['molho.jpg',1250,-10,-210],t:['O molhinho','da casa'],y:118,caixa:['Três em um',['<b>Maionese light,</b>','<b>ketchup e mostarda.</b>','Misturou, tá pronto.']],cx:470,cy:958,em:[['tomate',190,285,104,-12]]},
 {foto:['pao.jpg',1080,0,0],t:['O pão','é de mercado'],y:118,caixa:['Sem frescura',['Vem no pacotinho e já tem','queijo em cima. <b>Só tostei.</b>']],cx:80,cy:1000,em:[['pao',745,130,104,10]]},
 {foto:['base.jpg',1080,0,0],t:['A montagem','começa aqui'],y:118,caixa:['Nessa ordem',['<b>Molho na base,</b> hambúrguer','e queijo colonial por cima.']],cx:410,cy:1000,em:[['queijo',948,268,96,10]]},
