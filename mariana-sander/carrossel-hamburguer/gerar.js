@@ -4,13 +4,13 @@ const slides=require('./slides.js'),D=__dirname,SO=process.env.SO;
 const mime=f=>/png$/.test(f)?'image/png':/woff2$/.test(f)?'font/woff2':'image/jpeg';
 const b64=f=>`data:${mime(f)};base64,${fs.readFileSync(path.join(D,f)).toString('base64')}`;
 const face=(n,f,w=400,s='normal')=>`@font-face{font-family:${n};font-weight:${w};font-style:${s};src:url(${b64('assets/'+f+'.woff2')})}`;
-const css=`${face('S','dm-serif-display-latin-400-normal')}${face('S','dm-serif-display-latin-400-italic',400,'italic')}${face('I','inter-tight-latin-400-normal')}${face('I','inter-tight-latin-700-normal',700)}${face('M',process.env.MAO||'damion-latin-400-normal')}
+const css=`${face('S','dm-serif-display-latin-400-normal')}${face('S','dm-serif-display-latin-400-italic',400,'italic')}${face('I','inter-tight-latin-400-normal')}${face('I','inter-tight-latin-700-normal',700)}
 *{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;position:relative;overflow:hidden;background:#1d1a14;color:#fff;font-family:I}
 .full{position:absolute;inset:0;width:100%;height:100%}.foto{position:absolute;max-width:none;filter:saturate(.95) contrast(1.03) sepia(.1)}
 .leg{position:absolute;top:58px;left:80px;font-size:26px;letter-spacing:-.02em;text-shadow:0 1px 8px #000a}
 h1{position:absolute;left:0;right:0;text-align:center;font-family:S;font-weight:400;font-size:168px;line-height:.86;letter-spacing:-.035em;white-space:nowrap;color:#fbf7ee;text-shadow:0 4px 34px #0008}h1 i{display:block}
 .vidro{position:absolute;padding:44px 50px 46px;border-radius:14px;background:linear-gradient(135deg,#ffffff2e,#14120c52 45%,#14120c66);backdrop-filter:blur(20px) saturate(1.25);border:1px solid #ffffff4d;box-shadow:0 18px 46px #0006,inset 0 1px 0 #ffffff66}
-.vidro .m{font-family:M;font-size:98px;line-height:.86;color:#DDF59A;white-space:nowrap;margin:0 0 14px -4px;text-shadow:0 2px 14px #0005}
+.vidro .m{font-weight:700;font-size:66px;line-height:1;letter-spacing:-.05em;color:#DDF59A;white-space:nowrap;margin:0 0 16px -2px;text-shadow:0 2px 14px #0005}
 .vidro p{font-size:39px;line-height:1.16;letter-spacing:-.025em;white-space:nowrap;text-shadow:0 1px 10px #0007}
 .h,.v{position:absolute;background:#ffffff70}.h{left:10px;right:10px;height:1px}.v{top:10px;bottom:10px;width:1px}
 .k{position:absolute;width:26px;height:26px;margin:-13px}
