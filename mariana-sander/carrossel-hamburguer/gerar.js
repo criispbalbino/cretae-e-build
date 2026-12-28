@@ -17,7 +17,7 @@ h1{position:absolute;left:0;right:0;text-align:center;font-family:S;font-weight:
 .ad{position:absolute;filter:drop-shadow(0 8px 14px #0006)}`;
 const k=(x,y)=>`<svg class="k" style="${x};${y}" viewBox="0 0 26 26"><path fill="#fff" d="M13 0Q13.6 12.4 26 13Q13.6 13.6 13 26Q12.4 13.6 0 13Q12.4 12.4 13 0"/></svg>`;
 const g='24px',quina=`<i class="h" style="top:${g}"></i><i class="h" style="bottom:${g}"></i><i class="v" style="left:${g}"></i><i class="v" style="right:${g}"></i>${k('left:'+g,'top:'+g)}${k('right:'+g,'top:'+g)}${k('left:'+g,'bottom:'+g)}${k('right:'+g,'bottom:'+g)}`;
-const seta=`<svg style="position:absolute;left:285px;top:1035px;transform:rotate(8deg);filter:drop-shadow(0 2px 6px #0008)" width="190" height="110" viewBox="0 0 190 110" fill="none" stroke="#DDF59A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30C14 78 62 92 88 62C108 38 92 8 74 18C54 30 72 82 118 82C142 82 158 74 172 62M172 62L146 56M172 62L166 88"/></svg>`;
+const seta=`<svg style="position:absolute;left:172px;top:1045px;transform:rotate(8deg);filter:drop-shadow(0 2px 6px #0008)" width="190" height="110" viewBox="0 0 190 110" fill="none" stroke="#DDF59A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30C14 78 62 92 88 62C108 38 92 8 74 18C54 30 72 82 118 82C142 82 158 74 172 62M172 62L146 56M172 62L166 88"/></svg>`;
 // textura de tecido bem leve
 const tex=`<div class="full" style="opacity:.035;mix-blend-mode:overlay;background:repeating-linear-gradient(0deg,#fff 0 1px,#000 1px 3px),repeating-linear-gradient(90deg,#fff8 0 1px,#0008 1px 3px)"></div>`;
 (async()=>{
