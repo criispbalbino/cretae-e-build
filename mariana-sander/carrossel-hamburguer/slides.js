@@ -1,7 +1,7 @@
 // foto: [arquivo, largura, dx, dy] | t: título (linha reta, linha itálica) | y: topo do título
 // caixa: [escrita à mão, linhas] | cx, cy: posição da caixinha de vidro | em: [emoji, x, y, tam, giro]
 module.exports=[
-{capa:2,grade:[['capa.jpg',0,0,640,-25,0],['final.jpg',540,0,600,-60,-20],['batata.jpg',0,675,700,-110,-150],['carne.jpg',540,675,800,-250,-90]],casal:[205,222,0.62],t:['Hambúrguer','na dieta'],y:104,fs:172,veu:'linear-gradient(180deg,#120e0899 0,#120e0880 24%,#120e0800 46%)',caixa:['Vem ver como faz!',['Arrasta pro lado que a gente','<b>mostra o passo a passo.</b>']],cx:60,cy:1040,em:[['tomate',158,280,104,-12],['queijo',812,282,112,8]]},
+{capa:2,grade:[['capa.jpg',0,0,640,-25,0],['final.jpg',540,0,600,-60,-20],['batata.jpg',0,675,700,-110,-150],['carne.jpg',540,675,760,-215,-20]],casal:[245,420,0.38],t:['Hambúrguer','na dieta'],y:104,fs:172,veu:'linear-gradient(180deg,#120e0899 0,#120e0880 24%,#120e0800 46%)',caixa:['Vem ver como faz!',['Arrasta pro lado que a gente','<b>mostra o passo a passo.</b>']],cx:248,cy:1030,em:[['tomate',158,280,104,-12],['queijo',812,282,112,8]]},
 {foto:['carne.jpg',1080,0,0],t:['A carne','suculenta'],y:600,caixa:['Duas carnes',['<b>Músculo e coxão mole.</b>','Um pouquinho de gordura','deixa bem mais suculento.']],cx:80,cy:935,em:[['beijo',800,590,108,10]],baixo:1},
 {foto:['batata2.jpg',1080,0,0],t:['Batata','na airfryer'],y:118,caixa:['Sem fritura',['Batata inglesa com azeite,','<b>páprica defumada</b>','e sal temperado com orégano.']],cx:430,cy:962,em:[['brilho',760,128,100,10]]},
 {foto:['cebola.jpg',1080,0,0],t:['Cebola','caramelizada'],y:118,caixa:['Sem açúcar',['<b>Só shoyu.</b> É ele que deixa','a cebola escurinha assim.']],cx:80,cy:1000,em:[['lingua',765,120,108,10]]},
