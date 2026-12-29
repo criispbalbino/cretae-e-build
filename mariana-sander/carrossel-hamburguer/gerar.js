@@ -21,9 +21,9 @@ const tex=`<div class="full" style="opacity:.035;mix-blend-mode:overlay;backgrou
  for(let i=0;i<slides.length;i++){
   const s=slides[i],n=String(i+1).padStart(2,'0');if(SO&&SO!==n)continue;
   const [f,L,dx,dy]=s.foto;
-  const veu=s.baixo?'linear-gradient(180deg,#120e0866 0,#120e0800 14%,#120e0800 34%,#120e08b8 56%,#120e08a0 100%)':'linear-gradient(180deg,#120e08d9 0,#120e08b0 22%,#120e0800 42%,#120e0800 66%,#120e0899 100%)';
-  const h=`<h1 style="top:${s.y}px;${s.fs?`font-size:${s.fs}px`:''}">${s.t[0]}<i>${s.t[1]}</i></h1>`;
-  await pg.setContent(`<style>${css}</style><body><img class="foto" src="${b64('fotos/'+f)}" style="width:${L}px;left:${dx}px;top:${dy}px"><div class="full" style="background:${veu}"></div>${h}${s.capa?`<img class="full foto" src="${b64('fotos/capa-recorte.png')}">`:''}${tex}<div class="leg">@marianasander.nutri</div>${s.em.map(([e,x,y,t,r])=>`<img class="ad" style="left:${x}px;top:${y}px;width:${t}px;transform:rotate(${r}deg)" src="${b64('emojis/'+e+'.png')}">`).join('')}${s.capa?seta:''}<div class="vidro" style="left:${s.cx}px;top:${s.cy}px"><div class="m">${s.caixa[0]}</div>${s.caixa[1].map(l=>`<p>${l}</p>`).join('')}</div>`);
+  const veu=s.veu?s.veu:s.baixo?'linear-gradient(180deg,#120e0866 0,#120e0800 14%,#120e0800 34%,#120e08b8 56%,#120e08a0 100%)':'linear-gradient(180deg,#120e08d9 0,#120e08b0 22%,#120e0800 42%,#120e0800 66%,#120e0899 100%)';
+  const h=`<h1 style="top:${s.y}px;${s.fs?`font-size:${s.fs}px;`:''}${s.tx?`left:${s.tx}px;right:20px`:''}">${s.t[0]}<i>${s.t[1]}</i></h1>`;
+  await pg.setContent(`<style>${css}</style><body><img class="foto" src="${b64('fotos/'+f)}" style="width:${L}px;left:${dx}px;top:${dy}px"><div class="full" style="background:${veu}"></div>${h}${s.capa?`<img class="full foto" src="${b64('fotos/capa-recorte.png')}">`:''}${tex}<div class="leg">@marianasander.nutri</div>${s.em.map(([e,x,y,t,r])=>`<img class="ad" style="left:${x}px;top:${y}px;width:${t}px;transform:rotate(${r}deg)" src="${b64('emojis/'+e+'.png')}">`).join('')}${s.capa?seta:''}<div class="vidro" style="${s.fundo?"background:#14120c8c;padding:30px 36px 34px;":""}left:${s.cx}px;top:${s.cy}px"><div class="m" style="${s.fm?`font-size:${s.fm}px`:''}">${s.caixa[0]}</div>${s.caixa[1].map(l=>`<p>${l}</p>`).join('')}</div>`);
   await pg.evaluate(()=>document.fonts.ready);
   await pg.screenshot({path:path.join(D,'png',n+'.png')});
   console.log(n,await pg.evaluate(()=>{const r=document.querySelector('.vidro').getBoundingClientRect();return [r.left,r.right,r.top,r.bottom].map(Math.round).join(' ')}));
