@@ -1,0 +1,40 @@
+n|0.00 Nutri,;0.85 água;1.00 de;1.10 coco;1.35 pode?
+K|3.25|2.58 hidrata
+K|4.42|3.33 tem/3.50 pouca;3.78 caloria
+K|5.06|4.50 pode/4.70 tomar;4.75 @beijo
+n|5.12 Nutri,;5.58 se;5.76 eu;5.82 tomar
+n|6.00 duas;6.20 caipirinhas
+n|6.68 com;6.82 adoçante
+n|7.18 no;7.32 lugar;7.44 do;7.56 açúcar,
+n|7.96 pode?;8.26 Tá;8.34 liberado?
+K|10.64|9.30 o;9.36 álcool/9.60 continua;9.96 lá
+K|11.84|10.74 diminui/11.10 o;11.24 estrago
+K|13.48|11.90 mas;12.12 não;12.44 faz/12.72 milagre;12.8 @macaco
+n|13.52 Tá,;13.72 e;13.80 milho;13.96 cozido,
+n|14.40 pode;14.68 com;14.78 manteiga
+n|15.12 ou;15.24 tem;15.38 que;15.50 ser;15.62 seco?
+K|17.05|16.22 pode/16.48 comer;16.70 milho
+K|17.92|17.12 só;17.22 não;17.30 precisa/17.42 banhar
+K|18.48|17.94 ele;18.04 na/18.10 manteiga
+n|18.56 E;18.66 espetinho;19.14 de
+n|19.34 queijo;19.72 coalho,;20.18 pode?
+K|21.98|20.68 tem/21.36 proteína;21.45 @queijo
+K|22.66|22.06 é/22.20 ótimo
+K|23.44|22.76 mas/23.10 cuidado
+K|24.10|23.46 pra;23.60 não;23.70 comer/23.88 um;23.98 monte
+K|25.80|24.34 porque;24.44 é;24.58 cheio/24.70 de;24.80 gordura
+K|26.24|25.92 e;25.98 a/26.06 gente
+K|26.99|26.26 não;26.34 sabe/26.50 a;26.60 procedência
+n|27.05 Ah,;27.18 e;27.24 o;27.34 açaí?
+K|30.66|29.46 se;29.64 você/30.00 entupir
+K|31.98|30.78 de;30.86 leite/31.20 condensado
+K|32.95|32.10 granola
+K|33.88|33.04 paçoca
+K|34.60|33.95 a;34.10 gente;34.24 já/34.40 virou
+K|35.34|34.66 uma/34.80 sobremesa;34.9 @morango
+n|35.42 E;35.46 a;35.56 cervejinha,;36.14 nutri?
+n|36.64 Se;36.72 eu;36.78 não;36.84 almoçar,
+n|37.16 eu;37.30 posso;37.46 beber;37.68 a;37.78 tarde;37.96 inteira
+n|38.26 pra;38.40 compensar?
+K|40.24|39.66 chega,;40.00 né?
+K|99|40.32 faz/40.50 favor!;40.55 @suspiro
