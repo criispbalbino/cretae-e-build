@@ -1,0 +1,37 @@
+B|-1|1.76|Nutri, água de coco pode?
+K|3.20|2.58 hidrata
+n|3.28 tem
+K|4.34|3.46 pouca/3.74 caloria
+K|5.00|4.44 pode/4.66 tomar;4.7 @beijo
+B|5.05|8.92|Se eu tomar 2 caipirinhas/com adoçante no lugar do/açúcar, tá liberado?
+n|9.04 O
+K|10.62|9.36 álcool/9.56 continua;9.96 lá
+n|10.36 né?
+K|11.84|10.74 diminui/11.10 o;11.24 estrago
+n|11.86 mas
+K|13.44|12.12 não;12.44 faz/12.72 milagre;12.8 @macaco
+n|13.12 também.
+B|13.49|16.10|Milho cozido pode com/manteiga ou tem que/ser seco?
+K|17.05|16.16 pode/16.48 comer;16.70 milho
+n|17.00 só
+K|18.43|17.20 não;17.28 precisa/17.42 banhar
+n|17.90 ele;18.02 na;18.06 manteiga
+B|18.50|20.56|E espetinho de queijo/coalho, pode?
+K|21.95|20.95 tem/21.36 proteína;21.45 @queijo
+n|21.96 é;22.20 ótimo,
+n|22.76 mas;23.10 cuidado
+n|23.46 pra;23.60 não;23.70 comer;23.88 um;24.00 monte
+n|24.34 porque;24.44 é
+K|25.85|24.58 cheio/24.70 de;24.80 gordura
+n|25.26 e;25.92 a;26.06 gente;26.14 não
+n|26.30 sabe;26.50 a;26.60 procedência.
+B|27.02|28.30|E o açaí?
+n|28.58 Ó,;29.46 se;29.64 você;30.00 entupir;30.72 de
+K|31.95|30.86 leite/31.08 condensado
+K|32.95|32.04 granola
+K|33.86|33.00 paçoca
+n|33.92 a;34.10 gente;34.24 já
+K|35.34|34.40 virou;34.66 uma/34.76 sobremesa;34.85 @morango
+B|35.39|38.95|E a cervejinha? Se eu não/almoçar, posso beber a tarde/inteira pra compensar?
+n|39.63 Chega,;39.99 né?
+K|99|40.29 faz/40.47 favor!;40.5 @suspiro

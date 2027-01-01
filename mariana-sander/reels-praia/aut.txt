@@ -1,0 +1,55 @@
+n|0.00 Você;0.50 consegue
+K|1.62|0.94 comer/1.18 bem
+n|1.38 quando;1.62 a;1.72 sua
+K|2.92|1.80 rotina/2.14 desaparece?
+n|2.98 Porque;3.30 é;3.46 muito;3.74 fácil
+n|4.14 manter;4.40 o;4.60 foco
+n|4.88 quando;5.16 tá;5.28 tudo
+K|6.90|5.64 sob/5.84 controle
+n|6.38 né?
+K|9.00|7.10 marmita/7.66 pronta
+n|8.00 na;8.14 geladeira,
+K|10.85|9.14 balancinha
+n|9.78 na;9.92 bancada,
+K|13.50|10.96 horário/11.24 cravado
+n|12.02 pra;12.20 cada;12.68 refeição.
+n|13.62 O;13.80 problema;14.22 é;14.46 que
+n|14.54 nas;14.76 férias,
+n|15.40 principalmente,
+K|18.05|16.14 não/16.30 funciona
+n|17.02 dessa;17.34 forma.
+n|18.14 Se;18.34 a;18.48 tua;18.58 alimentação
+n|19.08 saudável;19.62 depende;19.98 dessa
+K|21.40|20.22 bolha/20.52 perfeita
+n|21.48 quando;21.66 você;21.88 for;22.06 à;22.20 praia
+n|22.74 ou;23.16 fugir;23.50 da;23.58 rotina,
+n|24.16 vai
+K|25.48|24.52 desandar/24.96 tudo;25.0 @chorando
+n|25.55 Porque;25.76 se;25.94 você;26.14 funciona
+n|26.68 só;26.90 com;27.10 tudo
+K|29.28|27.40 pesado/28.24 ou;28.46 cronometrado
+n|29.40 você;29.60 não;29.96 construiu
+K|30.90|30.46 um/30.56 hábito
+n|30.98 Você;31.12 só;31.34 está
+K|32.64|31.52 cumprindo/32.02 tarefa;32.1 @suspiro
+K|34.20|32.76 autonomia/33.20 alimentar
+n|33.70 é;33.82 saber;34.10 fazer
+K|36.45|34.42 boas/34.74 escolhas
+n|35.22 em;35.54 qualquer;36.00 lugar,
+K|37.80|36.62 curtir/36.96 a;37.10 praia
+n|37.86 comer;38.14 o;38.22 que;38.32 tem;38.42 disponível
+n|38.98 ou;39.22 muitas;39.48 vezes
+K|41.65|39.70 se/39.86 organizar
+n|40.38 para;40.52 levar
+n|40.72 o;40.82 que;40.90 você;41.10 quer;41.24 comer,
+n|41.98 aproveitar
+K|43.90|42.60 sem/42.84 neura;42.95 @lingua
+n|43.30 e;43.72 voltar;44.30 para;44.84 a;45.06 rota
+n|45.46 na
+K|46.46|45.78 refeição/46.18 seguinte
+n|46.58 É;46.74 isso;47.02 que;47.16 eu
+n|47.22 construo;47.66 com;47.82 você
+n|48.18 no;48.46 meu;48.68 acompanhamento.
+K|51.00|49.44 resultado/49.96 de;50.22 verdade
+n|51.06 mesmo
+K|99|51.56 fora/52.04 da;52.18 rotina;52.2 @maos
